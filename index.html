@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ZARIYAA — 3.1 Animated Luxury</title>
+<meta name="description" content="ZARIYAA 3.1 — Bold & Trendy animated luxury jewellery site. Mobile-first, animations, WhatsApp shop."/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg1:#0b0210;
+  --bg2:#2a0436;
+  --accent1:#ff4db8;
+  --accent2:#8b3bff;
+  --gold:#d4af37;
+  --muted:rgba(255,255,255,0.8);
+  --glass:rgba(255,255,255,0.03);
+  --card:rgba(255,255,255,0.02);
+  font-family:'Poppins',system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:linear-gradient(135deg,var(--bg1),var(--bg2));color:white;-webkit-font-smoothing:antialiased}
+.container{max-width:780px;margin:0 auto;padding:18px}
+
+/* Header */
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo-badge{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;color:#140007;box-shadow:0 12px 34px rgba(0,0,0,0.6);transform:translateY(-2px)}
+.brand{display:flex;gap:12px;align-items:center}
+.brand h1{font-size:18px;letter-spacing:3px;color:var(--gold);font-weight:800}
+.brand p{font-size:12px;color:var(--muted)}
+
+/* Hero */
+.hero{position:relative;margin-top:14px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.hero img{width:100%;height:420px;object-fit:cover;display:block;filter:contrast(1.02) saturate(1.05) brightness(.75)}
+.hero .overlay{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.7))}
+.kicker{display:inline-block;background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:6px 10px;border-radius:999px;font-weight:800;color:#12000a;font-size:12px;box-shadow:0 8px 24px rgba(139,59,255,0.12);transform:translateY(0);animation:pop .9s ease both}
+.title{font-size:24px;font-weight:800;color:white;font-family:'Poppins',sans-serif;margin-top:6px;letter-spacing:0.6px;opacity:0;transform:translateY(8px);animation:fadeUp .7s ease .2s forwards}
+.lead{color:var(--muted);font-size:13px;margin-top:6px;opacity:0;transform:translateY(8px);animation:fadeUp .7s ease .35s forwards}
+
+/* CTA */
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{padding:12px 14px;border-radius:12px;font-weight:800;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;box-shadow:0 12px 30px rgba(0,0,0,0.5)}
+.btn-primary{background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#12000a;transform:translateY(10px);opacity:0;animation:fadeUp .7s ease .5s forwards}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.08);color:var(--gold);transform:translateY(10px);opacity:0;animation:fadeUp .7s ease .6s forwards}
+
+/* collections */
+.section{margin-top:18px}
+.card{background:linear-gradient(180deg,var(--card),rgba(0,0,0,0.2));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.h2{display:flex;justify-content:space-between;align-items:center}
+.h2 h3{margin:0;font-size:15px;color:var(--gold);font-weight:800;font-family:'Playfair Display',serif}
+.h2 small{color:var(--muted);font-size:12px}
+
+/* grid */
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.prod{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,0.03);transition:transform .45s cubic-bezier(.2,.9,.2,1), box-shadow .45s ease}
+.prod img{width:100%;height:160px;object-fit:cover;display:block;transition:transform .6s ease}
+.prod .meta{position:absolute;left:10px;bottom:10px;background:linear-gradient(90deg, rgba(0,0,0,0.5), rgba(0,0,0,0.25));padding:8px 10px;border-radius:10px}
+.prod .title{font-weight:800;color:white;font-size:13px}
+.prod .price{font-size:12px;color:var(--gold);margin-top:4px}
+.prod:hover{transform:translateY(-10px);box-shadow:0 24px 60px rgba(139,59,255,0.12)}
+.prod:hover img{transform:scale(1.06)}
+
+/* animated ribbon */
+.ribbon{display:flex;justify-content:center;margin-top:10px}
+.ribbon .bubble{background:linear-gradient(90deg,var(--accent1),var(--accent2));padding:10px 14px;border-radius:999px;font-weight:800;color:#12000a;box-shadow:0 12px 30px rgba(139,59,255,0.12);animation:glow 2.8s ease-in-out infinite}
+
+/* video */
+.video{margin-top:16px;border-radius:12px;overflow:hidden;position:relative}
+.video video{width:100%;height:220px;object-fit:cover;display:block}
+
+/* testimonials */
+.testi{display:flex;gap:10px;overflow:auto;padding-bottom:6px;margin-top:10px}
+.tcard{min-width:240px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.tcard p{color:var(--muted);font-size:13px}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+.gallery img{width:100%;aspect-ratio:1/1;border-radius:8px;object-fit:cover;border:1px solid rgba(255,255,255,0.02)}
+
+/* footer */
+footer{margin-top:20px;padding:18px;text-align:center;color:var(--muted);font-size:12px}
+
+/* tiny lang pill */
+.lang{position:fixed;right:12px;bottom:12px;background:var(--glass);padding:8px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-size:12px;color:var(--muted)}
+
+/* keyframes */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pop { 0% { transform: scale(.92); opacity:0 } 60% { transform: scale(1.05); opacity:1 } 100% { transform: scale(1); } }
+@keyframes glow { 0% { box-shadow: 0 12px 30px rgba(139,59,255,0.06); } 50% { box-shadow: 0 22px 60px rgba(255,77,184,0.18); } 100% { box-shadow: 0 12px 30px rgba(139,59,255,0.06); } }
+
+/* responsive */
+@media (min-width:720px) { .container { padding:26px; } .hero img { height:520px; } .prod img { height:200px; } }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand" aria-label="ZARIYAA brand">
+        <div class="logo-badge">ZARIYAA</div>
+        <div>
+          <h1>ZARIYAA</h1>
+          <p>Bold • Trendy • Luxury</p>
+        </div>
+      </div>
+      <div style="text-align:right"><div style="font-size:12px;color:var(--muted)">Animated Edition 3.1</div></div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero" aria-label="Hero banner">
+        <img src="https://images.unsplash.com/photo-1520975922523-5f6f3d53d7fe?auto=format&fit=crop&w=1400&q=80" alt="Model wearing jewellery">
+        <div class="overlay">
+          <span class="kicker">NEW DROP</span>
+          <h2 class="title">BOLD. BRIGHT. UNMISTAKABLE.</h2>
+          <p class="lead">Handcrafted & premium imitation jewellery — shop exclusive drops on WhatsApp.</p>
+          <div class="cta">
+            <a class="btn btn-primary" href="https://wa.me/918758647912" target="_blank" rel="noopener">📱 Order on WhatsApp</a>
+            <a class="btn btn-ghost" href="#collections">🛍 Explore Collections</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Collections -->
+      <section id="collections" class="section card" aria-labelledby="collectionsTitle">
+        <div class="h2"><h3 id="collectionsTitle">OUR COLLECTION</h3><small>Curated • क्यूरेटेड</small></div>
+        <div class="grid">
+          <div class="prod"><img src="https://images.unsplash.com/photo-1556228453-0f8d8c1d6b65?auto=format&fit=crop&w=900&q=80" alt="Statement Necklace"><div class="meta"><div class="title">Statement Necklace</div><div class="price">₹1,799</div></div></div>
+          <div class="prod"><img src="https://images.unsplash.com/photo-1582719478250-6f6b1a9d2a5f?auto=format&fit=crop&w=900&q=80" alt="Chic Earrings"><div class="meta"><div class="title">Chic Earrings</div><div class="price">₹699</div></div></div>
+          <div class="prod"><img src="https://images.unsplash.com/photo-1549187774-b4e9a6e2e2d9?auto=format&fit=crop&w=900&q=80" alt="Layered Bangles"><div class="meta"><div class="title">Layered Bangles</div><div class="price">₹999</div></div></div>
+          <div class="prod"><img src="https://images.unsplash.com/photo-1542068829-1115f7259450?auto=format&fit=crop&w=900&q=80" alt="Dazzling Rings"><div class="meta"><div class="title">Dazzling Rings</div><div class="price">₹1,299</div></div></div>
+        </div>
+        <div class="ribbon"><div class="bubble">Limited stock — Order now</div></div>
+      </section>
+
+      <!-- Video (decorative) -->
+      <section class="video section card" aria-label="Show video">
+        <video autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1520975922523-5f6f3d53d7fe?auto=format&fit=crop&w=1200&q=80">
+          <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+        </video>
+      </section>
+
+      <!-- Testimonials -->
+      <section class="section card" aria-label="Testimonials">
+        <h3 style="color:var(--gold);font-family:'Playfair Display',serif">WHAT THEY SAY</h3>
+        <div class="testi">
+          <div class="tcard"><strong>Priya • Rajkot</strong><p>Fast delivery & amazing shine. Loved the packaging!</p></div>
+          <div class="tcard"><strong>Sana • Surat</strong><p>Great for festival looks — compliments all day.</p></div>
+          <div class="tcard"><strong>Anita • Mumbai</strong><p>Custom design service was excellent — exactly what I wanted.</p></div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section class="section card" aria-label="Gallery">
+        <h3 style="color:var(--gold);font-family:'Playfair Display',serif">INSTAGRAM GALLERY</h3>
+        <div class="gallery">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,21" alt="">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,22" alt="">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,23" alt="">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,24" alt="">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,25" alt="">
+          <img src="https://source.unsplash.com/random/500x500?jewellery,26" alt="">
+        </div>
+      </section>
+
+      <!-- About & Contact -->
+      <section class="section card" aria-label="About & Contact">
+        <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <div style="flex:1">
+            <h3 style="color:var(--gold);font-family:'Playfair Display',serif">ABOUT ZARIYAA</h3>
+            <p style="color:var(--muted);margin-top:8px">ZARIYAA blends bold contemporary design with premium finishes. We make jewellery that stands out — crafted to be noticed.<br><br>Message us on WhatsApp for orders & custom designs.</p>
+          </div>
+          <div style="flex-basis:180px;text-align:center">
+            <a class="btn btn-primary" href="https://wa.me/918758647912" target="_blank" rel="noopener">📱 WhatsApp: +91 8758647912</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      © ZARIYAA — All rights reserved
+    </footer>
+  </div>
+
+  <div class="lang">EN / HI</div>
+
+  <script>
+    // small progressive animations on scroll (very lightweight)
+    const items = document.querySelectorAll('.prod, .tcard, .gallery img');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.transform = 'translateY(0)';
+          e.target.style.opacity = '1';
+          e.target.style.transition = 'all 700ms cubic-bezier(.2,.9,.2,1)';
+          obs.unobserve(e.target);
+        }
+      });
+    }, {threshold:0.15});
+
+    items.forEach(it => {
+      it.style.transform = 'translateY(18px)';
+      it.style.opacity = '0';
+      obs.observe(it);
+    });
+  </script>
+</body>
+</html>
